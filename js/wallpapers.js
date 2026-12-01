@@ -20,7 +20,7 @@ import { REMOTE } from "./device.js";
 import * as sessions from "./sessions.js";
 import {
   WALLPAPERS, isUnlocked, progressLabel, resolveWallpaper, newlyUnlocked,
-} from "./lib/wallpapers.js?v=20261201";
+} from "./lib/wallpapers.js?v=20261201-hills";
 
 const CHOICE_KEY = "wallpaper:" + ME;
 const SEEN_KEY = "wallpapersSeen:" + ME;

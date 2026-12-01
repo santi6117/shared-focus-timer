@@ -14,7 +14,7 @@ export const WALLPAPERS = [
   { id: "rain",  name: "Rainy window",   hours: 100, built: true },
   { id: "rain-autumn", name: "Autumn Dusk", hours: 150, built: true, parent: "rain" },
   { id: "rain-summer", name: "Summer", hours: 175, built: true, parent: "rain" },
-  { id: "hills", name: "The Last Train Home",    hours: 200, built: true },
+  { id: "hills", name: "Hills",    hours: 200, built: true },
   { id: "koi",   name: "Koi pond",       hours: 300, built: true },
 ];
 export const DEFAULT_WALLPAPER = "swirl";

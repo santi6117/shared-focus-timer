@@ -1452,7 +1452,7 @@ describe("wallpapers", () => {
       return canvas.width >= innerWidth && canvas.getContext("2d").getImageData(0,0,1,1).data[3] === 255;
     });
     assert.equal(await bg(app), "hills");
-    assert.equal(await app.page.locator('.wp-option[data-id="hills"] .wp-name').textContent(), "The Last Train Home");
+    assert.equal(await app.page.locator('.wp-option[data-id="hills"] .wp-name').textContent(), "Hills");
   });
 
   it("draws the koi pond with four fish and lights it for the pinned hour", async () => {

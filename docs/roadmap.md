@@ -530,7 +530,7 @@ focus session). A phone is a remote.
 | Rainy window | 100 h | watercolor/glass redesign approved 2026-10-18 (laptop); existing phone scene retained |
 | Autumn Dusk | 150 h | built, with six drifting leaves on laptop |
 | Summer | 175 h | built, with six drifting blooms and petals |
-| The Last Train Home | 200 h | Oxford seasonal sky, hillside village and passing train |
+| Hills | 200 h | Oxford seasonal sky, hillside village and passing train |
 | Koi pond | 300 h | built 2026-10-03, awaiting feedback |
 
 - **Unlocks are derived from all-time hours** in the session log, the
@@ -564,7 +564,7 @@ focus session). A phone is a remote.
   bottom, with soft reflections, passing rarely and irregularly; three depths of rain, gradient streaks, blended with `overlay`
   so they show against lights and vanish against the sky, leaning with a
   slow wind; static beads and an edge vignette; seven runner drops.
-- **The Last Train Home:** a train emerges from the left hillside and crosses
+- **Hills:** a train emerges from the left hillside and crosses
   a viaduct above cream cottages. SunCalc supplies the Oxford sun and moon
   positions for the seasonal sky. The clouds drift slowly between crossings.
 - **Koi pond:** top-down cut-paper pond (Santi's picks: top-down, cut
