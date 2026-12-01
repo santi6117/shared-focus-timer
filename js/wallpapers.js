@@ -20,7 +20,7 @@ import { REMOTE } from "./device.js";
 import * as sessions from "./sessions.js";
 import {
   WALLPAPERS, isUnlocked, progressLabel, resolveWallpaper, newlyUnlocked,
-} from "./lib/wallpapers.js?v=20261121-summer";
+} from "./lib/wallpapers.js?v=20261201";
 
 const CHOICE_KEY = "wallpaper:" + ME;
 const SEEN_KEY = "wallpapersSeen:" + ME;
@@ -35,7 +35,13 @@ function store(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
 
-let current;
+let current, valleyModule;
+function syncValley(){
+  if(current==='hills' || valleyModule){
+    valleyModule ??= import('./valley.js');
+    valleyModule.then(module=>module.syncValley());
+  }
+}
 
 export function init() {
   current = resolveWallpaper(load(CHOICE_KEY, null), preview);
@@ -44,6 +50,7 @@ export function init() {
   const syncMotion = () => $("backgroundLayer").classList.toggle("wallpaper-paused", document.hidden);
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
+  document.addEventListener("visibilitychange", syncValley);
   // The phone has no stats panel to hold a picker; it shows whatever it
   // last had, which is the default unless previewed.
   if (REMOTE) return;
@@ -57,6 +64,7 @@ export function init() {
 
 function apply() {
   $("backgroundLayer").dataset.bg = current;
+  syncValley();
 }
 
 function totalSeconds() {

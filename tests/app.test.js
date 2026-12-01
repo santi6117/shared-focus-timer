@@ -1443,15 +1443,16 @@ describe("wallpapers", () => {
     assert.equal(await app.has("statsChip", "has-new"), false);
   });
 
-  it("paints the hills' sky for the pinned hour", async () => {
+  it("draws the 200-hour railway landscape behind the timer", async () => {
     app = await openApp();
     await app.page.goto(app.page.url().split("?")[0] + "?bg=hills&sky=13");
     await app.run(250);
+    await app.page.waitForFunction(() => {
+      const canvas = document.querySelector("canvas.wp-hills");
+      return canvas.width >= innerWidth && canvas.getContext("2d").getImageData(0,0,1,1).data[3] === 255;
+    });
     assert.equal(await bg(app), "hills");
-    const v = (name) => app.page.locator(".wp-hills").evaluate((el, n) => el.style.getPropertyValue(n), name);
-    assert.equal(await v("--sky-top"), "#86bde8");
-    assert.equal(await v("--sun-on"), "1");
-    assert.equal(await v("--moon-on"), "0");
+    assert.equal(await app.page.locator('.wp-option[data-id="hills"] .wp-name').textContent(), "The Last Train Home");
   });
 
   it("draws the koi pond with four fish and lights it for the pinned hour", async () => {
